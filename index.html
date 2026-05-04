@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Кальянная | Дикий Юг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IntrospectC', 'Inter', sans-serif;
+            background: rgba(255, 224, 179, 0.3);
+            color: #1e1e1e;
+            scroll-behavior: smooth;
+        }
+        @font-face {
+            font-family: 'IntrospectC';
+            src: url('IntrospectC.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* === НАВИГАЦИЯ === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 224, 179, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid rgba(184, 124, 46, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .logo-area-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .logo-img-nav {
+            height: 45px;
+            width: auto;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+        }
+        .logo-text-nav {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #b87c2e, #d4af37);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #4a4a4a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s ease;
+            padding: 0.3rem 0;
+            position: relative;
+        }
+        .nav-links a:hover { color: #b87c2e; }
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b87c2e;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::before { width: 100%; }
+
+        /* === ОБЩИЕ СТИЛИ СЕКЦИЙ === */
+        .section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        .section { scroll-margin-top: 75px; }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            color: #b87c2e;
+        }
+        .welcome-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-top: 1rem;
+            color: #2c2c2c;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            margin-top: 0.8rem;
+            font-weight: 300;
+            color: #3a3a3a;
+        }
+        .btn-ghost {
+            display: inline-block;
+            margin-top: 1.8rem;
+            background: transparent;
+            border: 2px solid #d4af37;
+            padding: 10px 24px;
+            border-radius: 60px;
+            color: #d4af37;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        /* === КАРТОЧКИ — адаптивная сетка === */
+        .prices-grid, .offers-grid, .contacts-grid, .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .price-card, .offer-item, .contact-item, .feature {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 1.5rem 1rem;
+            width: 100%;
+            max-width: 280px;
+            min-width: 220px;
+            flex: 1 1 auto;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            transition: 0.2s;
+        }
+        .price-name, .offer-item h3, .contact-item h3, .feature h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: #b87c2e;
+        }
+        .price-value, .offer-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+        .offer-item p, .contact-item p, .feature p {
+            font-size: 0.85rem;
+            color: #4a4a4a;
+        }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+
+        /* === ФОНЫ === */
+        #welcome {
+            background: #ffe0b3;
+            background-image: url('IMG_3911.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        #prices, #offers, #whyus, #contacts { background: #f5ede0; }
+
+        /* === ФУТЕР === */
+        .footer-note {
+            text-align: center;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #7a6548;
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(184, 124, 46, 0.3);
+        }
+        .privacy-link {
+            color: #b87c2e;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* === МОДАЛЬНЫЕ ОКНА === */
+        .privacy-modal, .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .privacy-modal-content, .modal-content {
+            background: #1e1e1e;
+            padding: 1.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: #f0efe7;
+            border: 1px solid #d4af37;
+            position: relative;
+        }
+        .modal-content h3, .privacy-modal-content h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 0.8rem;
+            border-radius: 12px;
+            background: #2a2a2a;
+            color: #fff;
+            border: 1px solid #333;
+        }
+        .modal-content button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #d4af37;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-modal, .close-privacy {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        /* === КНОПКА БРОНИРОВАНИЯ === */
+        .booking-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #d4af37;
+            color: #1e1e1e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* === АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ === */
+        @media (max-width: 640px) {
+            .container { padding: 3rem 0.8rem; }
+            h2 { font-size: 1.7rem; }
+            .welcome-title { font-size: 1.9rem; }
+            .tagline { font-size: 0.95rem; }
+            .price-card, .offer-item, .contact-item, .feature {
+                padding: 1rem;
+                min-width: auto;
+            }
+            .price-name { font-size: 1rem; }
+            .price-value { font-size: 1.2rem; }
+            .nav-links a { font-size: 0.75rem; }
+            .logo-img-nav { height: 38px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links { gap: 0.8rem; }
+            .price-card, .offer-item, .contact-item, .feature {
+                max-width: 100%;
+            }
+            .booking-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo-area-nav" id="scrollTopBtn">
+            <img class="logo-img-nav" src="IMG_3911.png" alt="Логотип кальянной">
+        </div>
+        <div class="nav-links">
+            <a href="#welcome">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="#offers">Акции</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="welcome" class="section">
+    </section>
+
+    <section id="prices" class="section">
+        <div class="container">
+            <h2>Цены на кальяны</h2>
+            <div class="prices-grid">
+                <div class="price-card"><div class="price-name">Классическая чаша</div><div class="price-value">1 500 ₽</div></div>
+                <div class="price-card"><div class="price-name">Чаша "Дикие миксы"</div><div class="price-value">2 000 ₽</div></div>
+                <div class="price-card"><div class="price-name">На фруктовой чаше</div><div class="price-value">1 850 ₽</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="section">
+        <div class="container">
+            <h2>Акции</h2>
+            <div class="offers-grid">
+                <div class="offer-item"><h3>Классическая чаша</h3><p>13:00 - 17:00</p><div class="offer-price">1 200 ₽</div></div>
+                <div class="offer-item"><h3>Для девушек</h3><p>При заказе чая на баре</p><div class="offer-price">Классическая чаша в подарок</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="whyus" class="section">
+        <div class="container">
+            <h2>Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature"><div class="feature-icon">🔥</div><h3>Кокосовый уголь</h3><p>Без запаха, долгий жар</p></div>
+                <div class="feature"><div class="feature-icon">🍃</div><h3>Топ табаки</h3><p>Darkside, Spectrum, Burn</p></div>
+                <div class="feature"><div class="feature-icon">🛋️</div><h3>VIP Lounge</h3><p>Мягкие диваны, уют</p></div>
+                <div class="feature"><div class="feature-icon">👨‍🍳</div><h3>Мастера 5+ лет</h3><p>Идеальная тяга</p></div>
+                <div class="feature"><div class="feature-icon">🎤</div><h3>Живая музыка</h3><p>По выходным DJ-сеты</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <h3>Адрес</h3>
+                    <p>Цветочная ул., 32А, Сириус</p>
+                    <a href="https://yandex.ru/maps/org/dikiy_yug/70481784449/" target="_blank" class="contact-link">Яндекс.Карты →</a>
+                </div>
+                <div class="contact-item">
+                    <h3>Телефон</h3>
+                    <a href="tel:+79182073111" class="contact-phone-link">+7 (918) 207-31-11</a>
+                    <p>Ежедневно с 13:00-00:00</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Часы работы</h3>
+                    <p>13:00 — 00:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="footer-note">
+    <p>© 2026 Дикий Юг. Все права защищены. | <span class="privacy-link" id="privacyLink">Политика конфиденциальности</span></p>
+</div>
+
+<button class="booking-btn" id="bookingBtn">Забронировать столик</button>
+
+<!-- Модальное окно бронирования -->
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Бронирование</h3>
+        <form id="bookingForm">
+            <input type="text" id="name" placeholder="Ваше имя" required>
+            <input type="datetime-local" id="datetime" required>
+            <input type="number" id="guests" placeholder="Количество гостей" min="1" required>
+            <input type="tel" id="phone" placeholder="Номер телефона" required>
+            <button type="submit">Забронировать</button>
+        </form>
+    </div>
+</div>
+
+<!-- Модальное окно политики -->
+<div id="privacyModal" class="privacy-modal">
+    <div class="privacy-modal-content">
+        <span class="close-privacy">&times;</span>
+        <h3>Политика конфиденциальности</h3>
+        <h4>1. Общие положения</h4>
+        <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые кальянной «Дикий Юг».</p>
+        <h4>2. Какие данные мы собираем</h4>
+        <p>При бронировании столика через форму на сайте мы собираем следующие персональные данные: Ваше имя, номер телефона, дата и время бронирования, количество гостей.</p>
+        <h4>3. Как мы используем ваши данные</h4>
+        <p>Ваши персональные данные используются исключительно для подтверждения бронирования столика, связи с вами и уточнения деталей визита.</p>
+        <h4>4. Как мы защищаем ваши данные</h4>
+        <p>Мы принимаем необходимые организационные и технические меры для защиты вашей персональной информации от неправомерного доступа.</p>
+        <h4>5. Передача данных третьим лицам</h4>
+        <p>Ваши персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством Российской Федерации.</p>
+        <h4>6. Контактная информация</h4>
+        <p>По всем вопросам, связанным с обработкой персональных данных, вы можете обратиться по телефону: <a href="tel:+79182073111" style="color:#d4af37;">+7 (918) 207-31-11</a></p>
+        <p style="margin-top: 1rem; text-align: center; font-size: 0.8rem;">Дата последнего обновления: 01.05.2026</p>
+    </div>
+</div>
+
+<script>
+    // Плавная прокрутка
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                window.scrollTo({ top: targetElement.offsetTop - 70, behavior: 'smooth' });
+            }
+        });
+    });
+    document.getElementById('scrollTopBtn')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Модальное окно бронирования
+    const modal = document.getElementById('bookingModal');
+    document.getElementById('bookingBtn')?.addEventListener('click', () => modal.style.display = 'flex');
+    document.querySelector('.close-modal')?.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    document.getElementById('bookingForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const datetime = document.getElementById('datetime').value;
+        const guests = document.getElementById('guests').value;
+        const phone = document.getElementById('phone').value;
+        if (name && datetime && guests && phone) {
+            alert(`✅ Спасибо, ${name}! Столик на ${guests} гостей забронирован на ${datetime.replace('T', ' в ')}. Мы перезвоним по номеру: ${phone}`);
+            modal.style.display = 'none';
+            e.target.reset();
+        } else alert('❌ Заполните все поля!');
+    });
+
+    // Модальное окно политики
+    const privacyModal = document.getElementById('privacyModal');
+    document.getElementById('privacyLink')?.addEventListener('click', () => privacyModal.style.display = 'flex');
+    document.querySelector('.close-privacy')?.addEventListener('click', () => privacyModal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === privacyModal) privacyModal.style.display = 'none'; });
+</script>
+</body>
+</html>
